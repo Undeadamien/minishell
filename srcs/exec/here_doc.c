@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/18 12:04:23 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/20 11:44:24 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/20 12:42:31 by dtrala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,9 @@ static void	handle_sigint_child(int signum)
 static bool	read_heredoc(t_data *data, char *limiter)
 {
 	int		fd;
+	char	*buf;
 
-	char (*buf) = NULL;
+	buf = NULL;
 	signal(SIGINT, &handle_sigint_child);
 	while (1)
 	{
@@ -55,7 +56,7 @@ int	here_doc(t_data *data, char *limiter)
 	pid_t (pid) = fork();
 	if (pid < 0)
 		return (-1);
-	else if (pid == 0)
+	if (pid == 0)
 	{
 		if (!read_heredoc(data, limiter))
 		{
@@ -64,15 +65,12 @@ int	here_doc(t_data *data, char *limiter)
 		}
 		exit(0);
 	}
-	else
-	{
-		waitpid(pid, &status, 0);
-		g_signal = WEXITSTATUS(status);
-		if (WIFEXITED(status) && WEXITSTATUS(status) != 0)
-			return (unlink(".heredoc.tmp"), -1);
-		int (fd) = open(".heredoc.tmp", O_RDONLY);
-		if (fd < 0)
-			return (unlink(".heredoc.tmp"), -1);
-		return (unlink(".heredoc.tmp"), fd);
-	}
+	waitpid(pid, &status, 0);
+	g_signal = WEXITSTATUS(status);
+	if (WIFEXITED(status) && WEXITSTATUS(status) != 0)
+		return (unlink(".heredoc.tmp"), -1);
+	int (fd) = open(".heredoc.tmp", O_RDONLY);
+	if (fd < 0)
+		return (unlink(".heredoc.tmp"), -1);
+	return (unlink(".heredoc.tmp"), fd);
 }
