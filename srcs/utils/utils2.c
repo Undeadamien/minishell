@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:26:24 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/20 11:55:37 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/20 12:29:08 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,6 @@ bool	verif_special(t_data *data)
 	t_token(*tmp) = data->token;
 	while (tmp->prev)
 		tmp = tmp->prev;
-	ft_printf(2, "Ici ?\n");
 	if (!tmp || !tmp->str)
 		return (data->exit_code = 1, false);
 	if (tmp->str[0] == '\0')
