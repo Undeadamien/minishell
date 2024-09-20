@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:26:05 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/20 09:28:25 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/20 15:14:41 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,16 @@ static void	handle_parent_process(t_cmd *cmd, int *pipe_fds)
 		close(pipe_fds[0]);
 }
 
+void	sig_abort_handler(int i)
+{
+	(void)i;
+	ft_printf(2, "Quit (core dumped)\n");
+	g_signal = 131;
+}
+
 static bool	exec_env_cmd(t_data *data, t_cmd *cmd, int *pipe_fds)
 {
+	signal(SIGQUIT, &sig_abort_handler);
 	pid_t (pid) = fork();
 	if (pid < 0)
 		free_everything(data, "Fork failed", 1);
@@ -49,6 +57,8 @@ static bool	exec_env_cmd(t_data *data, t_cmd *cmd, int *pipe_fds)
 		handle_parent_process(cmd, pipe_fds);
 	return (true);
 }
+
+
 
 bool	exec(t_data *data)
 {
