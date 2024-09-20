@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/18 12:04:23 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/20 12:42:31 by dtrala           ###   ########.fr       */
+/*   Updated: 2024/09/20 15:23:08 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,16 +23,16 @@ static void	handle_sigint_child(int signum)
 static bool	read_heredoc(t_data *data, char *limiter)
 {
 	int		fd;
-	char	*buf;
 
-	buf = NULL;
+	char (*buf) = NULL;
 	signal(SIGINT, &handle_sigint_child);
 	while (1)
 	{
 		buf = readline("\033[1;93mheredoc>\033[0m ");
 		if (!buf)
 		{
-			ft_error("Buf readline");
+			ft_printf(2, "minishell: warning: here-document at line 1 delimated"
+				" by end-of-file (wanted '%s')\n", limiter);
 			break ;
 		}
 		if (ft_strncmp(limiter, buf, ft_strlen(limiter) + 1) == 0)
