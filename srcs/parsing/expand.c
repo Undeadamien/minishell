@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:26:09 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/17 12:26:10 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/20 12:25:32 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,8 +74,10 @@ int	ft_expand(char **line, t_data *data)
 	char *(str) = ft_strdup("");
 	if (!str)
 		return (0);
+	ft_printf(2, "debut expand avec : %s\n", *line);
 	while ((*line)[++i])
 	{
+		ft_printf(2, "line : %s\n", *line);
 		if (ft_get_quotation(&quote, (*line)[i]) == 1)
 			res = ft_str_add_chr(&str, (*line)[i]);
 		else if ((*line)[i] == '$' && (*line)[i + 1] == '?')
