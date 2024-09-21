@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:26:05 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/20 15:14:41 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/21 12:27:30 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ static void	handle_parent_process(t_cmd *cmd, int *pipe_fds)
 		close(cmd->outfile);
 	if (cmd->infile == -2)
 		cmd->infile = pipe_fds[0];
-	else if (cmd->next != NULL && cmd->next->infile == -2)
+	if (cmd->next != NULL && cmd->next->infile == -2)
 		cmd->next->infile = pipe_fds[0];
 	else
 		close(pipe_fds[0]);
