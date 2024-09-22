@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:25:37 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/20 15:56:30 by dtrala           ###   ########.fr       */
+/*   Updated: 2024/09/22 13:20:59 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,7 @@ int	ft_export_one(t_liste **env, t_liste **export, char *str)
 	char *(export_str) = ft_strdup(str);
 	if (!export_str)
 		return (free(key), free(value), 1);
+	ft_printf(2, "ici dans export\n");
 	ft_unset_one(env, key);
 	ft_unset_one(export, key);
 	if (ft_strchr(str, '='))

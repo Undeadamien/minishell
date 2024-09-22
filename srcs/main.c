@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:26:26 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/20 17:30:20 by dtrala           ###   ########.fr       */
+/*   Updated: 2024/09/22 13:12:11 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,22 +79,6 @@ static void	ft_start(t_data *data)
 	ft_token_clear(&data->token);
 }
 
-int  ft_retrieve_last_arg(t_data *data)
-{
-	if (!data || !data->cmd)
-		return(0);
-	t_cmd *(curr) = data->cmd;
-	while(curr->next)
-		curr = curr->next;
-	int (i) = 0; 
-	while(curr->cmd_param[i] && curr->cmd_param[i + 1])
-		i++;
-	ft_printf(1, "%s\n", curr->cmd_param[i]);
-	char *(value) = ft_strjoin("_=", curr->cmd_param[i]);
-	ft_export_one(&data->env, &data->export, value);
-	free(value);
-	return(1);
-}
 
 int	main(int argc, char **argv, char **env)
 {
@@ -117,7 +101,6 @@ int	main(int argc, char **argv, char **env)
 		add_history(line);
 		if (!ft_parse(&data, line))
 			continue ;
-		ft_retrieve_last_arg(&data);
 		ft_start(&data);
 	}
 	rl_clear_history();

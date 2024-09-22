@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:26:05 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/21 12:27:30 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/22 13:29:58 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,14 +58,13 @@ static bool	exec_env_cmd(t_data *data, t_cmd *cmd, int *pipe_fds)
 	return (true);
 }
 
-
-
 bool	exec(t_data *data)
 {
 	if (!data || (!data->cmd))
 		return (false);
 	int *(pip) = data->pipe;
 	t_cmd *(tmp) = data->cmd;
+	ft_retrieve_last_arg(data);
 	if (tmp && tmp->skip_cmd == false && !tmp->next && tmp->cmd_param[0]
 		&& is_builtin(tmp->cmd_param[0]))
 		return (builtins_starter(data, tmp));
