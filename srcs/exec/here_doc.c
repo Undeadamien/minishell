@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/18 12:04:23 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/20 15:23:08 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/22 19:34:45 by dtrala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,10 @@ static bool	read_heredoc(t_data *data, char *limiter)
 			break ;
 		}
 		if (ft_strncmp(limiter, buf, ft_strlen(limiter) + 1) == 0)
+		{
+			free_everything(data, NULL, 1);
 			break ;
+		}
 		if (!ft_expand(&buf, data))
 			free_everything(data, "Allocation failed", 1);
 		fd = open(".heredoc.tmp", O_CREAT | O_WRONLY | O_APPEND, 0644);
