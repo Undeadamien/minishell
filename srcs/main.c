@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:26:26 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/22 13:12:11 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/22 14:12:58 by dtrala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,7 @@ int	ft_env_copy(t_data *data, char **env)
 
 static void	ft_start(t_data *data)
 {
+	ft_export_last_arg(data);
 	if (!exec(data))
 		free_everything(data, "Pipe error", 1);
 	ft_cmd_clear(&data->cmd);

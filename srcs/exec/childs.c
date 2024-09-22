@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:25:52 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/22 13:31:15 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/22 14:15:46 by dtrala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,8 +84,6 @@ void	child_process(t_data *data, t_cmd *cmd, int *pipe_fds)
 		run_built(data, cmd, pipe_fds);
 	else if (is_cmd(data, cmd))
 	{
-		ft_printf(2, "ici ?\n");
-		ft_retrieve_last_arg(data);
 		redirect_pipe(cmd, pipe_fds);
 		rl_clear_history();
 		signals_quit();
@@ -93,6 +91,7 @@ void	child_process(t_data *data, t_cmd *cmd, int *pipe_fds)
 		while (++fd < max_fd)
 			if (fd != cmd->infile && fd != cmd->outfile && fd != pipe_fds[1])
 				close(fd);
+		ft_export_last_cmd(data);
 		execve(cmd->path, cmd->cmd_param, env);
 	}
 	ft_free_tab(env);

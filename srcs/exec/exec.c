@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:26:05 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/22 13:29:58 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/22 13:48:44 by dtrala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,6 @@ bool	exec(t_data *data)
 		return (false);
 	int *(pip) = data->pipe;
 	t_cmd *(tmp) = data->cmd;
-	ft_retrieve_last_arg(data);
 	if (tmp && tmp->skip_cmd == false && !tmp->next && tmp->cmd_param[0]
 		&& is_builtin(tmp->cmd_param[0]))
 		return (builtins_starter(data, tmp));
