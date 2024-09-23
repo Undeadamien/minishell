@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:29:48 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/23 13:48:29 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/23 14:45:12 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -153,7 +153,7 @@ void				ft_exit(t_data *data, char **args);
 
 // ft_free.c
 void				free_everything(t_data *data, char *err, int ext);
-void				free_everything_heredoc(t_data *data, char *err, int ext);
+void	free_everything_heredoc(t_data *data, char *err, int ext);
 
 // exec/here_doc
 int					here_doc(t_data *data, char *limiter);

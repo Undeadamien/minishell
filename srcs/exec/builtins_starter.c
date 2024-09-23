@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:25:47 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/22 15:26:03 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/23 14:56:47 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,5 +59,6 @@ bool	builtins_starter(t_data *data, t_cmd *cmd)
 		dup2(stdout_copy, 1);
 		close(stdout_copy);
 	}
+	close(stdout_copy);
 	return (true);
 }
