@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:25:52 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/22 15:01:41 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/23 13:34:32 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,6 @@ static int	count_open_fds(void)
 	closedir(dir);
 	return (count);
 }
-
 
 void	child_process(t_data *data, t_cmd *cmd, int *pipe_fds)
 {
