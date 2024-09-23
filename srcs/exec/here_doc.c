@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/18 12:04:23 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/23 13:59:14 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/23 14:03:29 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,7 +132,6 @@ int	here_doc(t_data *data, char *limiter)
 {
 	int		status;
 
-	// Crée le fichier temporaire dans le processus parent
 	int (fd) = open(".heredoc.tmp", O_CREAT | O_WRONLY | O_TRUNC, 0644);
 	if (fd < 0)
 		return (ft_error("Failed to create temp file"), -1);
@@ -141,7 +140,6 @@ int	here_doc(t_data *data, char *limiter)
 		return (close(fd), -1);
 	if (pid == 0)
 	{
-		// Processus enfant : écrire dans le fichier temporaire
 		if (!read_heredoc(data, limiter, fd))
 		{
 			close(fd);
@@ -150,17 +148,14 @@ int	here_doc(t_data *data, char *limiter)
 		close(fd);
 		free_everything_heredoc(data, NULL, 0);
 	}
-	// Processus parent : attendre la fin du processus enfant
 	waitpid(pid, &status, 0);
 	close(fd);
 	g_signal = WEXITSTATUS(status);
 	if (WIFEXITED(status) && WEXITSTATUS(status) != 0)
 		return (unlink(".heredoc.tmp"), -1);
-	// Réouvrir le fichier temporaire en lecture dans le parent
 	fd = open(".heredoc.tmp", O_RDONLY);
 	if (fd < 0)
 		return (unlink(".heredoc.tmp"), -1);
-	// Supprimer le fichier temporaire après réouverture
 	unlink(".heredoc.tmp");
 	return (fd);
 }
