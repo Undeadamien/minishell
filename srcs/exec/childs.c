@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:25:52 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/24 09:38:27 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/24 12:20:54 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,16 +30,6 @@ static void	redirect_pipe(t_cmd *cmd, int *pipe_fds)
 		dup2(pipe_fds[1], 1);
 	close(pipe_fds[1]);
 }
-
-//static void	run_built(t_data *data, t_cmd *cmd, int *pipe_fds)
-//{
-//	close(pipe_fds[0]);
-//	if (cmd->outfile < 0 && cmd->next != NULL)
-//		cmd->outfile = pipe_fds[1];
-//	else
-//		close(pipe_fds[1]);
-//	builtins_starter(data, cmd);
-//}
 
 static int	count_open_fds(void)
 {
@@ -67,11 +57,28 @@ static int	count_open_fds(void)
 	return (count);
 }
 
+static void	run_built(t_data *data, t_cmd *cmd, int *pipe_fds)
+{
+	ft_printf(2, "debug : debut du probleme\n");
+	close(pipe_fds[0]);
+	if (cmd->outfile < 0 && cmd->next != NULL)
+		cmd->outfile = pipe_fds[1];
+	else
+		close(pipe_fds[1]);
+	ft_printf(2, "debug : fin du probleme\n");
+	builtins_starter(data, cmd);
+	int (fd) = 2;
+	int (max_fd) = count_open_fds();
+	while (++fd < max_fd)
+			if (fd != cmd->infile && fd != cmd->outfile && fd != pipe_fds[1])
+				close(fd);
+}
+
 void	child_process(t_data *data, t_cmd *cmd, int *pipe_fds)
 {
 	int	max_fd;
 
-	int(fd) = 2;
+	int (fd) = 2;
 	char **(env) = NULL;
 	signal(SIGINT, SIG_IGN);
 	ft_env_to_tab(&data->env, &env);
@@ -79,8 +86,8 @@ void	child_process(t_data *data, t_cmd *cmd, int *pipe_fds)
 		free_everything(data, "Alloc Tab_Env Failed", 1);
 	if (cmd->skip_cmd)
 		data->exit_code = 1;
-	//else if (is_builtin(cmd->cmd_param[0]))
-	//	run_built(data, cmd, pipe_fds);
+	else if (is_builtin(cmd->cmd_param[0], "PARENT"))
+		run_built(data, cmd, pipe_fds);
 	else if (is_cmd(data, cmd))
 	{
 		redirect_pipe(cmd, pipe_fds);
