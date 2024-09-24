@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:29:48 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/24 14:13:53 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/24 15:29:52 by dtrala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -172,7 +172,6 @@ void				wait_all(t_data *data);
 // exec/childs.c
 void				child_process(t_data *data, t_cmd *cmd, int *pipe_fds);
 int					ft_export_last_arg(t_data *data);
-int					ft_export_last_cmd(t_data *data);
 
 // exec/exec_cmds.c
 bool				is_cmd(t_data *data, t_cmd *cmd);
