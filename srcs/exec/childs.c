@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:25:52 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/23 14:06:44 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/24 09:38:27 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,15 +31,15 @@ static void	redirect_pipe(t_cmd *cmd, int *pipe_fds)
 	close(pipe_fds[1]);
 }
 
-static void	run_built(t_data *data, t_cmd *cmd, int *pipe_fds)
-{
-	close(pipe_fds[0]);
-	if (cmd->outfile < 0 && cmd->next != NULL)
-		cmd->outfile = pipe_fds[1];
-	else
-		close(pipe_fds[1]);
-	builtins_starter(data, cmd);
-}
+//static void	run_built(t_data *data, t_cmd *cmd, int *pipe_fds)
+//{
+//	close(pipe_fds[0]);
+//	if (cmd->outfile < 0 && cmd->next != NULL)
+//		cmd->outfile = pipe_fds[1];
+//	else
+//		close(pipe_fds[1]);
+//	builtins_starter(data, cmd);
+//}
 
 static int	count_open_fds(void)
 {
@@ -79,8 +79,8 @@ void	child_process(t_data *data, t_cmd *cmd, int *pipe_fds)
 		free_everything(data, "Alloc Tab_Env Failed", 1);
 	if (cmd->skip_cmd)
 		data->exit_code = 1;
-	else if (is_builtin(cmd->cmd_param[0]))
-		run_built(data, cmd, pipe_fds);
+	//else if (is_builtin(cmd->cmd_param[0]))
+	//	run_built(data, cmd, pipe_fds);
 	else if (is_cmd(data, cmd))
 	{
 		redirect_pipe(cmd, pipe_fds);

@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:26:05 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/23 14:55:21 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/24 09:57:31 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ bool	exec(t_data *data)
 	int *(pip) = data->pipe;
 	t_cmd *(tmp) = data->cmd;
 	if (tmp && tmp->skip_cmd == false && !tmp->next && tmp->cmd_param[0]
-		&& is_builtin(tmp->cmd_param[0]))
+		&& is_builtin(tmp->cmd_param[0], "PARENT"))
 		return (builtins_starter(data, tmp));
 	if (pipe(pip) == -1)
 		return (false);
