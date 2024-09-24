@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:26:26 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/24 13:40:57 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/24 14:45:27 by dtrala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,6 @@ static void	ft_start(t_data *data)
 	ft_cmd_clear(&data->cmd);
 	ft_token_clear(&data->token);
 }
-
 
 int	main(int argc, char **argv, char **env)
 {
