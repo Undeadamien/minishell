@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:26:05 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/25 13:41:30 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/25 16:49:29 by dtrala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,7 @@ static bool	exec_env_cmd(t_data *data, t_cmd *cmd, int *pipe_fds)
 	}
 	else
 	{
+		signal(SIGINT, &handle_sigint_exec);
 		handle_parent_process(cmd, pipe_fds);
 		if (cmd == ft_cmd_last(&data->cmd))
 			data->last_pid = pid;
@@ -83,5 +84,6 @@ bool	exec(t_data *data)
 		tmp = tmp->next;
 	}
 	wait_all(data);
+	signals();
 	return (true);
 }

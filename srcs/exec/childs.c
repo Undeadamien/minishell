@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:25:52 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/25 13:44:24 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/25 16:42:20 by dtrala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,10 +69,16 @@ bool	exec_bis(t_cmd *cmd, int *pipe_fds)
 	return (true);
 }
 
+void	child_handle_sigint(int i)
+{
+	(void)i;
+	exit(g_signal = 130);
+}
+
 void	child_process(t_data *data, t_cmd *cmd, int *pipe_fds)
 {
 	char **(env) = NULL;
-	signal(SIGINT, SIG_IGN);
+	signal(SIGINT, &child_handle_sigint);
 	ft_env_to_tab(&data->env, &env);
 	if (!env)
 		free_everything(data, "Alloc Tab_Env Failed", 1);

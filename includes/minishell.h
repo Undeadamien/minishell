@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:29:48 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/25 14:17:39 by dtrala           ###   ########.fr       */
+/*   Updated: 2024/09/25 16:48:48 by dtrala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -185,6 +185,7 @@ bool				is_cmd(t_data *data, t_cmd *cmd);
 char				*cmd_finder(t_data *data, t_cmd *cmd, t_liste *env);
 
 // utils/ft_signals
+void				handle_sigint_exec(int);
 void				signals(void);
 void				signals_quit(void);
 

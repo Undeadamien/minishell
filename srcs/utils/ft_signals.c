@@ -6,11 +6,17 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:26:21 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/20 14:58:28 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/25 16:48:48 by dtrala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+void	handle_sigint_exec(int i)
+{
+	(void)i;
+	g_signal = 130;
+}
 
 static void	handle_sigint(int i)
 {
