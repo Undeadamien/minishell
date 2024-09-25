@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:25:53 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/20 10:51:43 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/25 11:18:46 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,8 @@ bool	is_cmd(t_data *data, t_cmd *cmd)
 		return (data->exit_code = 127, false);
 	if (access((cmd->path), X_OK))
 	{
-		ft_printf(2, "minishell: %s :command not found\n", the_cmd);
+		//ft_printf(2, "minishell: %s :command not found\n", the_cmd);
+		printf("minishell: %s :command not found\n", the_cmd);
 		return (data->exit_code = 126, false);
 	}
 	if (!check_if_directory(data, the_cmd, cmd))
