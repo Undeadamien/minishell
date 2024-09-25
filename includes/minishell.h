@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:29:48 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/25 16:48:48 by dtrala           ###   ########.fr       */
+/*   Updated: 2024/09/25 17:04:33 by dtrala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,12 @@
 # define MINISHELL_H
 
 # include "../libft/includes/libft.h"
+# include <dirent.h>
 # include <fcntl.h>
 # include <limits.h>
 # include <readline/history.h>
 # include <readline/readline.h>
 # include <stdbool.h>
-# include <dirent.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <sys/stat.h>
@@ -27,9 +27,9 @@
 # include <sys/wait.h>
 # include <unistd.h>
 
-#define MAGENTA		"\033[0;35m"
-#define YELLOW_B	"\033[1;93m"
-#define RESET		"\033[0m" 
+# define MAGENTA "\033[0;35m"
+# define YELLOW_B "\033[1;93m"
+# define RESET "\033[0m"
 
 typedef enum e_type
 {
@@ -151,7 +151,7 @@ int					ft_export(t_data *data, char **args);
 int					ft_check_key(char *key);
 int					ft_export_one(t_liste **env, t_liste **export, char *str);
 int					ft_export_one_append(t_liste **env, t_liste **export,
-		char *str);
+						char *str);
 int					ft_pwd(char **args);
 int					ft_unset(t_data *data, char **args);
 int					ft_unset_one(t_liste **env, char *var);
@@ -185,7 +185,7 @@ bool				is_cmd(t_data *data, t_cmd *cmd);
 char				*cmd_finder(t_data *data, t_cmd *cmd, t_liste *env);
 
 // utils/ft_signals
-void				handle_sigint_exec(int);
+void				handle_sigint_exec(int i);
 void				signals(void);
 void				signals_quit(void);
 
