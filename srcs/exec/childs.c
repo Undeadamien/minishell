@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:25:52 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/24 14:41:26 by dtrala           ###   ########.fr       */
+/*   Updated: 2024/09/25 13:44:24 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,26 +55,6 @@ static int	count_open_fds(void)
 	closedir(dir);
 	return (count);
 }
-
-//static void	run_built(t_data *data, t_cmd *cmd, int *pipe_fds)
-//{
-//	(void)pipe_fds;
-//	close(pipe_fds[0]);
-//	if (cmd->infile >= 0)
-//	{
-//		dup2(cmd->infile, STDIN_FILENO);
-//		close(cmd->infile);
-//	}
-//	if (cmd->outfile >= 0)
-//	{
-//		dup2(cmd->outfile, STDOUT_FILENO);
-//		close(cmd->outfile);
-//	}
-//	else if (cmd->next != NULL)
-//		dup2(pipe_fds[1], STDOUT_FILENO);
-//	close(pipe_fds[1]);
-//	builtins_starter(data, cmd);
-//}
 
 bool	exec_bis(t_cmd *cmd, int *pipe_fds)
 {

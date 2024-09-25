@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:26:26 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/25 11:51:25 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/25 12:43:03 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ static bool	ft_parse(t_data *data, char *line)
 		ft_error("Unclosed Pipe");
 		data->exit_code = 2;
 		return (ft_token_clear(&data->token), false);
-	}
+	}	
 	if (!check_is_pipe(data))
 		return (false);
 	if (!data->token || !make_cmds(data))

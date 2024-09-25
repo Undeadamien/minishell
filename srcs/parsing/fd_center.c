@@ -6,12 +6,12 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:26:10 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/25 10:54:45 by eviala           ###   ########.fr       */
+/*   Updated: 2024/09/25 12:57:44 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-	
+
 static int	choice_file(t_data *data, char *filename, int type)
 {
 	int (fd) = -2;

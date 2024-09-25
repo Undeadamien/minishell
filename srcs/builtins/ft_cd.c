@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:24:54 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/25 12:50:54 by dtrala           ###   ########.fr       */
+/*   Updated: 2024/09/25 12:58:42 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ int	ft_cd(t_data *data, char **args)
 		return (ft_cd_home(data, args));
 	if (chdir(args[1]) != 0 && args[1])
 		return (ft_printf(2, "minishell: cd: %s: No such file or directory\n",
-				args[1]), 1);
+				args[1]), data->exit_code = 1, 1);
 	if (!ft_get_old_new_pwd(&old_pwd, &new_pwd, &data->env))
 		return (1);
 	if (ft_export_one(&data->env, &data->export, old_pwd) != 0)

@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/17 12:29:48 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/24 15:29:52 by dtrala           ###   ########.fr       */
+/*   Updated: 2024/09/25 13:36:13 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,6 +74,7 @@ typedef struct s_data
 	t_cmd			*cmd;
 	char			*path;
 	int				exit_code;
+	int				last_pid;
 	int				pipe[2];
 }					t_data;
 
