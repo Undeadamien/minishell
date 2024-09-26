@@ -1,10 +1,10 @@
 *.a
+*.log
 *.o
 *.sh
+*.supp
+.heredoc.tmp
 .vscode/
 Session.vim
-minishell
-.heredoc.tmp
 compile_flags.txt
-.supp
-.log
+minishell
