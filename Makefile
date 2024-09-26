@@ -100,12 +100,12 @@ fclean: clean
 re: fclean
 	$(MAKE) all
 
-#test: all
-#	#command to generate the log file
-#	#valgrind --leak-check=full --track-fds=yes --trace-children=yes -s -q --gen-suppressions=all --log-file=memcheck.log ./minishell
-#	valgrind --leak-check=full --track-fds=yes --trace-children=yes -s -q --suppressions=valgrind_ignore.supp ./minishell
+test: all
+	#command to generate the log file
+	#valgrind --leak-check=full --track-fds=yes --trace-children=yes -s -q --gen-suppressions=all --log-file=memcheck.log ./minishell
+	valgrind --leak-check=full --show-leak-kinds=all --track-fds=yes --trace-children=yes -s  --suppressions=valgrind_ignore.supp ./minishell
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re test
 
 .SILENT:
 # Colors

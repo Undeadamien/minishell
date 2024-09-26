@@ -6,7 +6,7 @@
 /*   By: eviala <eviala@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/18 12:04:23 by eviala            #+#    #+#             */
-/*   Updated: 2024/09/25 14:15:45 by dtrala           ###   ########.fr       */
+/*   Updated: 2024/09/26 12:31:06 by eviala           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static bool	read_heredoc(t_data *data, char *limiter)
 			return (free(buf), false);
 		fd = open(".heredoc.tmp", O_CREAT | O_WRONLY | O_APPEND, 0644);
 		if (fd < 0)
-			return (ft_error("Failed to create temp file"), -1);
+			return (free(buf), ft_error("Failed to create temp file"), -1);
 		ft_printf(fd, "%s\n", buf);
 		close(fd);
 		free(buf);
